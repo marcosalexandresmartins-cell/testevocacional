@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Vocacional IFMA - Araioses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #374151;
+        }
+        .highlight {
+            background-color: #fef3c7; /* yellow-100 */
+            border-color: #fde68a; /* yellow-300 */
+        }
+        .image-container {
+            width: 150px;
+            height: 150px;
+            overflow: hidden;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg p-6 md:p-10 my-8">
+        <h1 class="text-3xl md:text-4xl font-bold text-center text-indigo-800 mb-2">Teste Vocacional IFMA - Araioses</h1>
+        <p class="text-center text-gray-600 mb-8">Descubra a área que mais combina com você!</p>
+
+        <div id="quiz-container">
+            <h2 id="question-text" class="text-xl md:text-2xl font-semibold mb-6 text-gray-800"></h2>
+            <div id="answers-container" class="space-y-4"></div>
+            <div class="flex justify-between mt-8">
+                <button id="back-button" class="px-6 py-3 bg-gray-300 text-gray-800 font-bold rounded-full shadow-lg hover:bg-gray-400 transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 hidden">
+                    Voltar
+                </button>
+                <div id="back-button-spacer" class="w-full"></div>
+            </div>
+        </div>
+
+        <div id="results-container" class="hidden text-center">
+            <h2 class="text-2xl md:text-3xl font-bold text-indigo-800 mb-4">Resultado do Teste</h2>
+            <div class="p-4 rounded-lg border-4 highlight mb-6">
+                 <p class="text-sm text-gray-800 font-semibold">Lembre-se: Este teste é apenas um guia. A escolha do seu futuro curso deve ser uma decisão cuidadosa e discutida com seus pais e responsáveis.</p>
+            </div>
+            
+            <div id="final-scores" class="mb-6 space-y-2"></div>
+            
+            <div id="recommendation" class="p-6 rounded-lg bg-indigo-50 border border-indigo-200">
+                <h3 class="text-xl font-semibold text-indigo-800 mb-2">Parece que você tem afinidade com:</h3>
+                <div class="image-container">
+                    <img id="course-image" src="" alt="Imagem do curso">
+                </div>
+                <p id="recommended-course" class="text-2xl font-bold text-indigo-600"></p>
+                <div id="course-description" class="mt-4 text-gray-700"></div>
+            </div>
+            <button id="restart-button" class="mt-8 bg-gray-300 text-gray-800 font-bold py-3 px-4 rounded-full shadow-lg hover:bg-gray-400 transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
+                Refazer o Teste
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+            "questions": [
+                {
+                    "questionNumber": 1,
+                    "question": "Na escola, eu gosto mais de:",
+                    "answerOptions": [
+                        { "text": "Ajudar a organizar trabalhos e combinar quem faz o quê.", "course": "Administração" },
+                        { "text": "Usar o computador, celular ou descobrir coisas na internet.", "course": "Informática" },
+                        { "text": "Fazer trabalhos sobre natureza, animais e meio ambiente.", "course": "Meio Ambiente" }
+                    ]
+                },
+                {
+                    "questionNumber": 2,
+                    "question": "Em casa, prefiro:",
+                    "answerOptions": [
+                        { "text": "Anotar ou planejar compras e tarefas.", "course": "Administração" },
+                        { "text": "Descobrir funções novas no celular ou computador.", "course": "Informática" },
+                        { "text": "Plantar, reciclar ou cuidar de bichos.", "course": "Meio Ambiente" }
+                    ]
+                    
+                },
+                {
+                    "questionNumber": 3,
+                    "question": "Quando penso no meu futuro, eu me imagino:",
+                    "answerOptions": [
+                        { "text": "Cuidando de um negócio ou ajudando outras pessoas a se organizarem.", "course": "Administração" },
+                        { "text": "Criando jogos, sites ou programas.", "course": "Informática" },
+                        { "text": "Trabalhando para proteger a natureza.", "course": "Meio Ambiente" }
+                    ]
+                },
+                {
+                    "questionNumber": 4,
+                    "question": "O que me deixa mais animado é:",
+                    "answerOptions": [
+                        { "text": "Organizar brincadeiras, festas ou campeonatos.", "course": "Administração" },
+                        { "text": "Jogar e explorar coisas novas em tecnologia.", "course": "Informática" },
+                        { "text": "Estar ao ar livre e cuidar da natureza.", "course": "Meio Ambiente" }
+                    ]
+                },
+                {
+                    "questionNumber": 5,
+                    "question": "Se eu pudesse escolher um projeto na escola, faria:",
+                    "answerOptions": [
+                        { "text": "Uma feira de vendas com produtos.", "course": "Administração" },
+                        { "text": "Um campeonato de jogos digitais.", "course": "Informática" },
+                        { "text": "Uma campanha de reciclagem e limpeza.", "course": "Meio Ambiente" }
+                    ]
+                },
+                {
+                    "questionNumber": 6,
+                    "question": "Minha maior qualidade é:",
+                    "answerOptions": [
+                        { "text": "Sou organizado e gosto de ajudar os colegas.", "course": "Administração" },
+                        { "text": "Sou curioso e adoro tecnologia.", "course": "Informática" },
+                        { "text": "Gosto de cuidar do meio ambiente e das pessoas.", "course": "Meio Ambiente" }
+                    ]
+                },
+                {
+                    "questionNumber": 7,
+                    "question": "O que eu gostaria de ganhar de presente é:",
+                    "answerOptions": [
+                        { "text": "Um livro sobre negócios ou algo para organizar minhas coisas.", "course": "Administração" },
+                        { "text": "Um computador ou celular novo.", "course": "Informática" },
+                        { "text": "Uma bicicleta para passear na natureza.", "course": "Meio Ambiente" }
+                    ]
+                },
+                {
+                    "questionNumber": 8,
+                    "question": "O que me deixa mais feliz é:",
+                    "answerOptions": [
+                        { "text": "Ver que ajudei alguém a se organizar.", "course": "Administração" },
+                        { "text": "Resolver um problema com a tecnologia.", "course": "Informática" },
+                        { "text": "Ajudar a deixar o ambiente mais limpo.", "course": "Meio Ambiente" }
+                    ]
+                },
+                {
+                    "questionNumber": 9,
+                    "question": "Na escola, gosto quando o professor pede:",
+                    "answerOptions": [
+                        { "text": "Para organizar grupos ou apresentar trabalhos.", "course": "Administração" },
+                        { "text": "Para usar o laboratório de informática.", "course": "Informática" },
+                        { "text": "Para fazer atividades de ciência ou meio ambiente.", "course": "Meio Ambiente" }
+                    ]
+                },
+                {
+                    "questionNumber": 10,
+                    "question": "Quando crescer, quero ser lembrado como:",
+                    "answerOptions": [
+                        { "text": "Um bom líder ou empreendedor.", "course": "Administração" },
+                        { "text": "Um criador de jogos, aplicativos ou sites.", "course": "Informática" },
+                        { "text": "Alguém que cuida da natureza.", "course": "Meio Ambiente" }
+                    ]
+                }
+            ]
+        };
+
+        const courseDescriptions = {
+            "Administração": {
+                "text": "Se você é organizado, gosta de planejar e liderar, o curso de Administração é a sua cara! Aqui, você vai aprender a gerenciar empresas, cuidar das finanças, liderar equipes e até abrir seu próprio negócio. É o caminho perfeito para quem quer ser um empreendedor de sucesso ou trabalhar em diversas áreas do mercado. Junte-se a nós e comece a construir seu futuro agora mesmo!",
+                "image": "https://placehold.co/150x150/81e6d9/ffffff?text=ADM"
+            },
+            "Informática": {
+                "text": "O futuro da tecnologia te espera! No curso de Informática, sua curiosidade e criatividade serão levadas ao próximo nível. Você vai aprender a desenvolver jogos, criar sites e aplicativos incríveis, além de entender a fundo como funcionam computadores e celulares. Se você adora inovação e quer construir projetos digitais, esse é o lugar certo para você. Prepare-se para ser um criador de tecnologias!",
+                "image": "https://placehold.co/150x150/d5a6bd/ffffff?text=INFO"
+            },
+            "Meio Ambiente": {
+                "text": "Seu amor pela natureza pode se tornar sua carreira! No curso de Meio Ambiente, você vai se tornar um guardião do planeta. Você aprenderá a proteger rios e florestas, separar e reciclar o lixo e a cuidar da vida selvagem. É o curso ideal para quem se preocupa com o futuro do planeta e quer fazer a diferença no mundo. Venha proteger nosso futuro e seja parte da mudança!",
+                "image": "https://placehold.co/150x150/99d98c/ffffff?text=MA"
+            }
+        };
+
+        let currentQuestionIndex = 0;
+        let scores = {
+            "Administração": 0,
+            "Informática": 0,
+            "Meio Ambiente": 0
+        };
+        let answeredQuestions = [];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const questionText = document.getElementById('question-text');
+        const answersContainer = document.getElementById('answers-container');
+        const backButton = document.getElementById('back-button');
+        const finalScoresDiv = document.getElementById('final-scores');
+        const recommendedCourseDiv = document.getElementById('recommended-course');
+        const courseDescriptionDiv = document.getElementById('course-description');
+        const courseImage = document.getElementById('course-image');
+        const restartButton = document.getElementById('restart-button');
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= quizData.questions.length) {
+                showResults();
+                return;
+            }
+
+            const currentQuestion = quizData.questions[currentQuestionIndex];
+            questionText.textContent = `Pergunta ${currentQuestion.questionNumber}: ${currentQuestion.question}`;
+            answersContainer.innerHTML = '';
+            
+            backButton.classList.toggle('hidden', currentQuestionIndex === 0);
+
+            currentQuestion.answerOptions.forEach(option => {
+                const button = document.createElement('button');
+                button.textContent = option.text;
+                button.className = "w-full text-left p-4 rounded-lg border border-gray-300 bg-gray-50 hover:bg-indigo-100 transition duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2";
+                button.onclick = () => selectOption(button, option);
+                answersContainer.appendChild(button);
+            });
+        }
+
+        function selectOption(button, option) {
+            document.querySelectorAll('#answers-container button').forEach(btn => {
+                btn.classList.remove('bg-indigo-200', 'border-indigo-500', 'ring-2', 'ring-indigo-500');
+                btn.disabled = true;
+            });
+            button.classList.add('bg-indigo-200', 'border-indigo-500', 'ring-2', 'ring-indigo-500');
+
+            if (answeredQuestions[currentQuestionIndex]) {
+                const previousAnswer = answeredQuestions[currentQuestionIndex];
+                scores[previousAnswer.course]--;
+            }
+
+            scores[option.course]++;
+            answeredQuestions[currentQuestionIndex] = option;
+            currentQuestionIndex++;
+
+            setTimeout(() => {
+                loadQuestion();
+            }, 500);
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+
+            const sortedScores = Object.entries(scores).sort(([, a], [, b]) => b - a);
+
+            finalScoresDiv.innerHTML = '';
+            sortedScores.forEach(([course, score]) => {
+                const scoreElement = document.createElement('p');
+                scoreElement.className = "text-lg font-medium text-gray-700";
+                scoreElement.textContent = `${course}: ${score} ponto(s)`;
+                finalScoresDiv.appendChild(scoreElement);
+            });
+
+            const maxScore = sortedScores[0][1];
+            const recommendedCourses = sortedScores.filter(([, score]) => score === maxScore).map(([course]) => course);
+
+            if (recommendedCourses.length > 1) {
+                recommendedCourseDiv.textContent = recommendedCourses.join(' e ');
+                courseDescriptionDiv.innerHTML = `Você tem afinidade com mais de uma área! Explore os dois cursos para tomar a melhor decisão.<br><br>`;
+                courseImage.src = `https://placehold.co/150x150/cccccc/ffffff?text=Empate`;
+                recommendedCourses.forEach(course => {
+                    const description = document.createElement('div');
+                    description.innerHTML = `<h4 class="text-lg font-semibold text-indigo-700 mt-2">${course}</h4><p class="text-sm">${courseDescriptions[course].text}</p>`;
+                    courseDescriptionDiv.appendChild(description);
+                });
+            } else {
+                const recommendedCourse = recommendedCourses[0];
+                recommendedCourseDiv.textContent = recommendedCourse;
+                courseDescriptionDiv.textContent = courseDescriptions[recommendedCourse].text;
+                courseImage.src = courseDescriptions[recommendedCourse].image;
+            }
+        }
+
+        backButton.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        });
+
+        restartButton.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            scores = { "Administração": 0, "Informática": 0, "Meio Ambiente": 0 };
+            answeredQuestions = [];
+            quizContainer.classList.remove('hidden');
+            resultsContainer.classList.add('hidden');
+            loadQuestion();
+        });
+
+        loadQuestion();
+    </script>
+</body>
+</html>
